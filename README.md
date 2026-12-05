@@ -1,24 +1,46 @@
-# COMP3074 — Lab Exercise 10: React Native Web Service
+# COMP3074 — Lab Exercise 10
 
-**Course:** COMP3074 — Mobile Application Development I  
-**Lab:** Lab Ex 10 — Consuming an External Web Service with React Native  
-**Student:** Felipe Mattos
+**Student:** Felipe da Rocha Vieira Mattos  
+**Student ID:** 101581203  
+**Course:** COMP3074 — Mobile Application Development I
 
-## Overview
+## About this lab
 
-An Expo/React Native contact directory that consumes the public [JSONPlaceholder](https://jsonplaceholder.typicode.com/users) REST API. Built to follow the provided COMP3074 web-service lab handout.
+For Lab 10, I built a simple contact list app using React Native and Expo. The app gets its data from the JSONPlaceholder API, so the contacts are fetched from a web service instead of being stored directly in the project.
 
-### Features
+The main idea is to load a list of users, select a contact, and see their full information on a separate screen. I also added the option to tap a phone number and open the Android dialer.
 
-- Retrieve all 10 remote contacts using `fetch`, `async/await` and JSON.
-- Display contact names and emails with a performant `FlatList`.
-- Navigate from **Contact List** to **Contact Details** using React Navigation native stack.
-- Pass only the selected `userId` to the details screen and fetch `GET /users/{id}`.
-- Display the full record: ID, name, username, email, phone, website, street, suite, city, zip code, latitude, longitude and company information.
-- Open the Android dialer with `Linking` and the `tel:` scheme.
-- Show loading states, readable errors and Retry controls.
+## What the app does
 
-## Project structure
+- Fetches the list of users from `https://jsonplaceholder.typicode.com/users`.
+- Shows each person's name and email in a `FlatList`.
+- Uses React Navigation to move between the contact list and details screen.
+- Fetches the selected person's details using their ID.
+- Displays their contact information, address, coordinates, and company details.
+- Opens the phone dialer when the phone number is tapped.
+- Shows loading messages and handles API errors with an option to retry.
+
+I used `fetch` with `async/await` for the API requests and `Linking` for the phone dialer.
+
+## Running the project
+
+You'll need Node.js, npm, Android Studio, and an Android emulator.
+
+Clone this repository and run:
+
+```powershell
+git clone https://github.com/felipervm/COMP3074-Lab10-ReactNative-WebService.git
+cd COMP3074-Lab10-ReactNative-WebService
+npm.cmd install
+npx.cmd expo install --fix
+npm.cmd start
+```
+
+Open an emulator from **Android Studio → Device Manager**, then press **a** in the Expo terminal to launch the app.
+
+I'm using `npm.cmd` and `npx.cmd` here because PowerShell on Windows can sometimes block the regular npm scripts.
+
+## Project files
 
 ```text
 App.js
@@ -36,61 +58,18 @@ src/
     ContactDetailsScreen.js
 ```
 
-## Requirements
+The API requests are in `src/api/usersApi.js`, and the two main screens are in `src/screens/`.
 
-- Node.js and npm
-- Android Studio with an Android Virtual Device (AVD)
-- Expo CLI, launched through `npx`
-- Internet connection to access JSONPlaceholder
+## Testing
 
-## Running in Android Emulator
+I ran the app on a **Pixel 7 Android emulator** using Expo. I checked that the list loaded all 10 contacts and that selecting a contact opened the details screen with the information from the API.
 
-```powershell
-git clone https://github.com/felipervm/COMP3074-Lab10-ReactNative-WebService.git
-cd COMP3074-Lab10-ReactNative-WebService
-npm.cmd install
-npx.cmd expo install --fix
-npm.cmd start
-```
+I also tested the phone number on Leanne Graham's profile. Tapping it opened the Android dialer with the number already filled in.
 
-Start an emulator in **Android Studio → Device Manager**, then press **a** in the Expo terminal. On Windows PowerShell, `npm.cmd` and `npx.cmd` avoid execution-policy errors involving `npm.ps1`.
-
-The app uses Expo and JavaScript; no API key or environment secrets are required.
-
-## REST endpoints
-
-| Method | URL | Usage |
-| --- | --- | --- |
-| GET | `https://jsonplaceholder.typicode.com/users` | Contact list |
-| GET | `https://jsonplaceholder.typicode.com/users/{id}` | Selected contact details |
-
-API calls are isolated in `src/api/usersApi.js`. Errors are handled when responses are not successful or the network is unavailable.
-
-## Verification
-
-The following functionality was demonstrated on an Android Pixel emulator:
-
-- Contact list loaded all 10 JSONPlaceholder users.
-- Opening Leanne Graham displayed contact information, complete address and geo coordinates, and company details.
-- Tapping the phone number opened the Android dialer with the number prefilled.
-
-Loading and network-error handling are implemented; a network-failure screenshot was not collected. Actual telephone calls are not necessary for this lab.
-
-## Test checklist
-
-- [x] Android emulator launches the application
-- [x] Contact list loads remotely using Fetch
-- [x] Names are displayed through FlatList
-- [x] Tapping a contact navigates to Details
-- [x] Details are fetched by user ID rather than passed as an entire record
-- [x] Full nested address/geo and company fields are displayed
-- [x] Android dialer opens through Linking
-- [x] Back navigation is available through the native stack
-- [x] Loading and error states implemented
-- [ ] Network failure tested manually on the emulator
+Loading and error handling are included in the code, although I haven't manually tested the app with the network disconnected.
 
 ## Submission
 
-D2L **Lab Ex 10** requests **the link to this public Git repository**. No `node_modules/` or machine-specific files are committed.
+This repository contains my code for **COMP3074 Lab Exercise 10**.
 
-**Repository:** https://github.com/felipervm/COMP3074-Lab10-ReactNative-WebService
+**GitHub:** https://github.com/felipervm/COMP3074-Lab10-ReactNative-WebService
